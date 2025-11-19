@@ -18,9 +18,9 @@ const LoginPage = () => {
     const [success, setSuccess] = useState('');
     const navigate = useNavigate();
 
-    const navigateToHome = () => {
+    /*const navigateToHome = () => {
         navigate("/home")
-    }
+    }*/
 
     const handleSubmit = async (e) => {
         e.preventDefault();

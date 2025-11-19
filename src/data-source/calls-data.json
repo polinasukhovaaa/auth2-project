@@ -1,42 +1,72 @@
 [
     {
         "date": "03.09 09:15",
-        "status": "Новые"
+        "status": "Новые",
+        "lastName": "Иванов",
+        "firstName": "Иван",
+        "middleName": "Иванович"
     },
     {
         "date": "03.09 09:36",
-        "status": "В работе"
+        "status": "В работе",
+        "lastName": "Власов",
+        "firstName": "Владимир",
+        "middleName": "Владимирович"
     },
     {
         "date": "03.09 12:23",
-        "status": "Завершены"
+        "status": "Завершены",
+        "lastName": "Петрова",
+        "firstName": "Анна",
+        "middleName": "Владимировна"
     },
     {
         "date": "04.09 08:48",
-        "status": "Новые"
+        "status": "Новые",
+        "lastName": "Кузнецова",
+        "firstName": "Инна",
+        "middleName": "Николаевна"
     },
     {
         "date": "04.09 09:39",
-        "status": "В работе"
+        "status": "В работе",
+        "lastName": "Сидоров",
+        "firstName": "Никита",
+        "middleName": "Николаевич"
     },
     {
         "date": "05.09 10:08",
-        "status": "Завершены"
+        "status": "Завершены",
+        "lastName": "Петров",
+        "firstName": "Петр",
+        "middleName": "Петрович"
     },
     {
-        "date": "06.09 11:23",
-        "status": "Новые"
+        "date": "05.09 11:23",
+        "status": "Новые",
+        "lastName": "Смирнова",
+        "firstName": "Екатерина",
+        "middleName": "Михайловна"
     },
     {
-        "date": "06.09 16:02",
-        "status": "В работе"
+        "date": "06.09 08:02",
+        "status": "В работе",
+        "lastName": "Фролов",
+        "firstName": "Игорь",
+        "middleName": "Петрович"
     },
     {
-        "date": "06.09 09:15",
-        "status": "Завершены"
+        "date": "06.09 13:15",
+        "status": "Завершены",
+        "lastName": "Белоусова",
+        "firstName": "Арина",
+        "middleName": "Олеговна"
     },
     {
-        "date": "06.09 08:35",
-        "status": "Новые"
+        "date": "06.09 18:35",
+        "status": "Новые",
+        "lastName": "Волков",
+        "firstName": "Андрей",
+        "middleName": "Сергеевич"
     }
 ]

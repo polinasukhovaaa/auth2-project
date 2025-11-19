@@ -1,16 +1,31 @@
 import { PieChart, Pie, BarChart, Bar, Tooltip, XAxis, YAxis, Cell } from 'recharts';
 import { DataGrid } from '@mui/x-data-grid';
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Typography, IconButton } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 
 import pieData from '../../data-source/pie-data.json';
 import barData from '../../data-source/bar-data.json';
 import callsData from '../../data-source/calls-data.json';
+import { useState } from 'react';
 
 
 const HomePage = () => {
 
+    const [open, setOpen] = useState(false);
+    const [selectedCall, setSelectedCall] = useState(null);
+
+    const openDialog = (params) => {
+        setSelectedCall(params.row);
+        setOpen(true);
+    }
+
+    const closeDialog = () => {
+        setOpen(false);
+    }
     const columns = [
-        { field: 'date', headerName: 'Дата', width: 150 },
-        { field: 'status', headerName: 'Статус', width: 150 },
+        { field: 'date', headerName: 'Дата', flex: 1 },
+        { field: 'status', headerName: 'Статус', flex: 1 },
+
     ];
 
     return (
@@ -23,6 +38,36 @@ const HomePage = () => {
                 minHeight: '100vh'
             }}
         >
+            <Dialog onClose={closeDialog} open={open} fullWidth>
+                <DialogTitle>
+                    Вызов от {selectedCall?.date}
+                    <IconButton
+                        onClick={closeDialog}
+                        style={{ position: 'absolute', right: 8, top: 8 }}
+                    >
+                        <CloseIcon />
+                    </IconButton>
+                </DialogTitle>
+
+                <DialogContent>
+                    <Typography variant='h6'>
+                        Пациент:
+                    </Typography>
+                    <Typography>
+                        {selectedCall && `${selectedCall.lastName} ${selectedCall.firstName} ${selectedCall.middleName}`}
+                    </Typography>
+                </DialogContent>
+
+                <DialogActions>
+                    <Button onClick={closeDialog} style={{ color: 'red' }}>
+                        Отмена
+                    </Button>
+                    <Button onClick={closeDialog} style={{ color: 'green' }}>
+                        Принять
+                    </Button>
+                </DialogActions>
+            </Dialog>
+
             <div>
                 <h2 style={{
                     textAlign: 'center'
@@ -68,9 +113,11 @@ const HomePage = () => {
                     width: '100%'
                 }}>
                     <DataGrid
+                        sx={{ width: '100%' }}
                         rows={callsData}
                         columns={columns}
                         getRowId={(row) => row.date + row.status}
+                        onRowDoubleClick={openDialog}
                     />
                 </div>
             </div>
