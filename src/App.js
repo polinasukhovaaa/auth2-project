@@ -2,6 +2,7 @@ import './App.css';
 import LoginPage from './Pages/Login/LoginPage';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import HomePage from './Pages/Home/HomePage';
+import DictionariesPage from './Pages/Dictionaries/DictionariesPage';
 
 const PrivateRoute = () => {
   const isAuth = localStorage.getItem('isAuth') === 'true';
@@ -19,6 +20,7 @@ const App = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route element={<PrivateRoute />}>
           <Route path='/home' element={<HomePage />} />
+          <Route path='/dictionaries' element={<DictionariesPage />} />
         </Route>
         <Route path="*" element={<Navigate to='/login' />} />
 
